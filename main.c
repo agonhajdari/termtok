@@ -268,9 +268,7 @@ static void draw_post(const Screen screen, size_t index, int y_offset)
     }
 
     write_centered(top, screen.cols, "TERMTOK");
-    write_centered(top + 1, screen.cols, "j/down/space next  k/up previous  q quit");
-
-    art_start = top + 4;
+    art_start = top + 3;
     for (size_t i = 0; i < post->art_lines; i++) {
         int row = art_start + (int)i;
 
