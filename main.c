@@ -267,7 +267,9 @@ static void draw_post(const Screen screen, size_t index, int y_offset)
         return;
     }
 
-    write_centered(top, screen.cols, "TERMTOK");
+    if (y_offset == 0 && top >= 1 && top <= screen.rows) {
+        write_centered(top, screen.cols, "TERMTOK");
+    }
     art_start = top + 3;
     for (size_t i = 0; i < post->art_lines; i++) {
         int row = art_start + (int)i;
@@ -277,12 +279,24 @@ static void draw_post(const Screen screen, size_t index, int y_offset)
         }
     }
 
-    write_left(art_start + 1, meta_col, screen.cols, "<3");
-    write_left(art_start + 2, meta_col, screen.cols, post->likes);
-    write_left(art_start + 4, meta_col, screen.cols, "[]");
-    write_left(art_start + 5, meta_col, screen.cols, post->comments);
-    write_left(art_start + 7, meta_col, screen.cols, "->");
-    write_left(art_start + 8, meta_col, screen.cols, post->shares);
+    if (art_start + 1 >= 1 && art_start + 1 <= screen.rows) {
+        write_left(art_start + 1, meta_col, screen.cols, "<3");
+    }
+    if (art_start + 2 >= 1 && art_start + 2 <= screen.rows) {
+        write_left(art_start + 2, meta_col, screen.cols, post->likes);
+    }
+    if (art_start + 4 >= 1 && art_start + 4 <= screen.rows) {
+        write_left(art_start + 4, meta_col, screen.cols, "[]");
+    }
+    if (art_start + 5 >= 1 && art_start + 5 <= screen.rows) {
+        write_left(art_start + 5, meta_col, screen.cols, post->comments);
+    }
+    if (art_start + 7 >= 1 && art_start + 7 <= screen.rows) {
+        write_left(art_start + 7, meta_col, screen.cols, "->");
+    }
+    if (art_start + 8 >= 1 && art_start + 8 <= screen.rows) {
+        write_left(art_start + 8, meta_col, screen.cols, post->shares);
+    }
 
     if (caption_row >= 1 && caption_row <= screen.rows) {
         write_left(caption_row, 4, screen.cols, post->author);
@@ -291,8 +305,10 @@ static void draw_post(const Screen screen, size_t index, int y_offset)
         write_left(caption_row + 1, 4, screen.cols, post->caption);
     }
 
-    move_to(screen.rows, 1);
-    printf("\x1b[7m %zu/%zu \x1b[0m", index + 1, sizeof(posts) / sizeof(posts[0]));
+    if (y_offset == 0) {
+        move_to(screen.rows, 1);
+        printf("\x1b[7m %zu/%zu \x1b[0m", index + 1, sizeof(posts) / sizeof(posts[0]));
+    }
 }
 
 static void render_post(const Screen screen, size_t index, int y_offset)
